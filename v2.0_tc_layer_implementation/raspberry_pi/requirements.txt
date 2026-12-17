@@ -1,0 +1,8 @@
+# Raspberry Pi (data plane). Install as root because the services run with sudo:
+#   sudo pip3 install -r requirements.txt --break-system-packages
+scapy
+xgboost
+joblib
+pandas
+scikit-learn
+websockets

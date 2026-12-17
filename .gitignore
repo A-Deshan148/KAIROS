@@ -1,0 +1,55 @@
+# ---------- Python ----------
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# ---------- Node / React dashboard ----------
+node_modules/
+dashboard/dist/
+*.log
+
+# ---------- Portable Node tools (install Node normally instead) ----------
+node.exe
+npm
+npm.cmd
+npm.ps1
+npx
+npx.cmd
+npx.ps1
+corepack
+corepack.cmd
+nodevars.bat
+install_tools.bat
+
+# ---------- Secrets: NEVER commit these ----------
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+kairos_deploy*
+secrets.*
+
+# ---------- Runtime / generated files ----------
+rules_state.json
+network_state*.json
+# daily CSV audit logs (contain device IPs and MACs)
+logs/
+*.db
+*.sqlite
+
+# ---------- Datasets and big files (share via GitHub Release or Drive) ----------
+*.pcap
+*.pcapng
+ml/data/
+data/
+*.zip
+*.7z
+*.rar
+
+# ---------- Editor / OS ----------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

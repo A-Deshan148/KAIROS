@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agentic Slicing: Architecture Map</title>
+<meta name="claude:search" content="Interactive architecture diagram of a network slicing project: React dashboard, FastAPI and Ollama agent on a laptop, and an XGBoost classifier, tc/iptables allocator and WebSocket server on a Raspberry Pi. Click any node for details; hover to trace connections.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#070b16;--panel:#0d1424;--line:#1b2744;--txt:#e6edff;--mut:#8b9bc0;--ui:#38e1ff;--svc:#a78bfa;--pi:#4ade80;--st:#fbbf24;--ker:#fb5a7d;--glow:.55;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){color-scheme:light;--bg:#f2f5fc;--panel:#fff;--line:#d3dcf0;--txt:#12182b;--mut:#51608a;--ui:#0891b2;--svc:#7c3aed;--pi:#16a34a;--st:#b7791f;--ker:#e11d48;--glow:.15}}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.5 "Segoe UI",system-ui,-apple-system,sans-serif;
+background-image:radial-gradient(circle at 15% 0,color-mix(in srgb,var(--ui) 14%,transparent),transparent 40%),radial-gradient(circle at 90% 30%,color-mix(in srgb,var(--svc) 12%,transparent),transparent 45%),linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:auto,auto,44px 44px,44px 44px;background-attachment:fixed}
+header{padding:22px 24px 8px;max-width:1500px;margin:auto}
+h1{margin:0;font:600 clamp(22px,3.2vw,34px)/1.15 ui-monospace,"Cascadia Code",Consolas,monospace;letter-spacing:-.02em}
+header p{margin:6px 0 0;color:var(--mut);max-width:80ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.chip,.btn{border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer;transition:.2s}
+.chip{display:inline-flex;gap:7px;align-items:center}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.chip.off{opacity:.38}.chip:hover,.btn:hover{border-color:var(--mut);transform:translateY(-1px)}
+.btn{border-color:var(--ui)}.btn.run{background:var(--ui);color:#04101a}
+.note{color:var(--mut);font-size:12.5px;margin-left:auto}
+.scroll{overflow-x:auto;padding:10px 24px 60px}
+#map{position:relative;min-width:1180px;max-width:1500px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:0 64px}
+svg#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.lane h2{margin:0 0 12px;font:600 13px/1.3 ui-monospace,Consolas,monospace;color:var(--c);padding-bottom:8px;border-bottom:1px solid color-mix(in srgb,var(--c) 45%,transparent)}
+.lane h2 small{display:block;color:var(--mut);font-weight:400}
+.lane{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.node{background:var(--panel);border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));border-radius:10px;padding:10px 12px;cursor:pointer;position:relative;transition:transform .2s,box-shadow .2s,opacity .25s,border-color .2s;box-shadow:0 0 0 0 transparent}
+.node:hover,.node:focus-visible{transform:translateY(-2px) scale(1.02);border-color:var(--c);box-shadow:0 0 22px color-mix(in srgb,var(--c) calc(var(--glow)*100%),transparent);outline:none}
+.node b{display:block;font:600 13.5px ui-monospace,Consolas,monospace}
+.node span{display:block;color:var(--mut);font-size:12px}
+.node em{position:absolute;top:8px;right:10px;font-style:normal;font-size:10.5px;color:var(--st);border:1px dashed var(--st);border-radius:6px;padding:0 5px}
+.node.sel{border-color:var(--c);box-shadow:0 0 28px color-mix(in srgb,var(--c) 60%,transparent)}
+.node.hot{animation:pulse .9s ease-out 1;border-color:var(--c);box-shadow:0 0 30px var(--c)}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+.focus .node:not(.on){opacity:.28}.focus .w:not(.on){opacity:.05}
+.w{fill:none;stroke:var(--c);stroke-width:1.6;stroke-dasharray:5 9;opacity:.6;animation:flow 1.1s linear infinite;transition:opacity .25s}
+.w.on,.w.hot{opacity:1;stroke-width:2.6;filter:drop-shadow(0 0 4px var(--c))}
+.w.hid{display:none}
+@keyframes flow{to{stroke-dashoffset:-14}}
+.wl{font:11px ui-monospace,Consolas,monospace;fill:var(--txt);opacity:0;paint-order:stroke;stroke:var(--bg);stroke-width:4px;transition:opacity .2s}
+.wl.on{opacity:1}
+aside{position:fixed;top:0;right:0;height:100%;width:min(400px,100vw);background:var(--panel);border-left:1px solid var(--c,var(--line));box-shadow:-20px 0 60px rgba(0,0,0,.35);transform:translateX(105%);transition:transform .3s;z-index:5;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 24px;overflow-y:auto}
+aside.open{transform:none}
+aside h3{margin:0 0 2px;font:600 18px ui-monospace,Consolas,monospace;color:var(--c)}
+aside .sub{color:var(--mut);margin-bottom:10px}
+aside h4{margin:16px 0 6px;font-size:13px;color:var(--mut);font-weight:600}
+aside ul{margin:0;padding-left:18px}aside li{margin:3px 0}
+aside code{font:12px ui-monospace,Consolas,monospace;background:color-mix(in srgb,var(--c) 14%,transparent);padding:1px 5px;border-radius:4px}
+.x{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;border:0;background:none;color:var(--mut);font-size:22px;cursor:pointer}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links button{border:1px solid var(--line);background:none;color:var(--txt);border-radius:8px;padding:3px 9px;font:12px ui-monospace,Consolas,monospace;cursor:pointer}
+.links button:hover{border-color:var(--c)}
+.tag{display:inline-block;font-size:11.5px;border:1px dashed var(--st);color:var(--st);border-radius:6px;padding:0 6px;margin-left:6px}
+@media (prefers-reduced-motion:reduce){.w{animation:none}.node.hot{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>Network slicing, from intent to kernel</h1>
+<p>XGBoost classifies traffic into eMBB, uRLLC and mMTC. A rule-based allocator enforces the split with Linux <code>tc</code> and <code>iptables</code>. An Ollama agent turns plain-language requests into actions. Click a node for details, hover to trace its links.</p>
+<div class="bar" id="bar"></div>
+</header>
+<div class="scroll"><div id="map"><svg id="wires"></svg></div></div>
+<aside id="side" aria-live="polite"><button class="x" aria-label="Close" id="close">×</button><div id="sc"></div></aside>
+<script>
+const LANES=[
+{id:0,t:"Dashboard",s:"React + Vite (and Streamlit)",c:"--ui"},
+{id:1,t:"Laptop services",s:"FastAPI + Ollama agent",c:"--svc"},
+{id:2,t:"Raspberry Pi processes",s:"Classify, allocate, broadcast",c:"--pi"},
+{id:3,t:"Shared state files",s:"JSON on the Pi / laptop",c:"--st"},
+{id:4,t:"Kernel and network",s:"Where slices are enforced",c:"--ker"}];
+const N=[
+{i:"app",l:0,t:"App.jsx",s:"Root: the only page",d:"Calls usePiStream, useRules and useNow once, derives the slice rates (total defaults to 15 Mbps) and the list of blocked IPs, then lays out two panels: live network state and the agent copilot. Any blocked IP turns on a pulsing red threat frame and a hazard banner. There is no router.",f:["Renders 4 MetricCards, SliceDonut, DeviceTable and ChatPanel","Passes flows, rules, now, connected and rulesError to DeviceTable","Decorative layers: bg-grid, bg-glow, scanline","Badge: PI LINK ONLINE or SEARCHING FOR PI…"]},
+{i:"hooks",l:0,t:"hooks.js",s:"usePiStream, useRules, useNow",d:"There is no context or store. All shared state comes from three hooks called once in App.jsx and passed down as props.",f:["usePiStream: WebSocket to ws://192.168.137.175:8765 (hard-coded), reconnects every 3 s, ignores malformed frames","useRules: fetch /api/rules every 2 s, keeps the last good copy on error","useNow: ticks every second for the “Ns left” countdown","statusParts(rule, now): BLOCKED, CAPPED and FORCED labels, same logic as ui.py"]},
+{i:"chat",l:0,t:"ChatPanel.jsx",s:"Agent copilot UI",d:"Self-contained chat with local state (messages, input, busy). It sends the prompt plus earlier role/content pairs and appends the reply. It is the only component that calls the backend itself.",f:["POST /agent/chat {message, history}","Failures show as “⚠️ Ollama Error: …”","Input is disabled while the agent thinks, with animated dots","Auto-scrolls to the newest message","History lives in memory only and resets on reload"]},
+{i:"dev",l:0,t:"DeviceTable.jsx",s:"Active devices + Status",d:"Props only. Merges the Pi’s flows with the applied rules, so a device that has a rule but no live traffic still gets a row and a blocked IP stays visible.",f:["Columns: Device IP, Assigned Slice, Status","Tags: CAPPED (amber), FORCED with countdown (blue), BLOCKED (red)","Blocked rows shake, glitch and carry an ACCESS DENIED stamp","Empty text depends on the WebSocket state","Warns when /api/rules cannot be refreshed"]},
+{i:"wid",l:0,t:"Widgets.jsx",s:"MetricCard, SliceDonut, AnimatedNumber",d:"Presentational pieces for the left panel. Numbers ease to new values over 600 ms using requestAnimationFrame.",f:["MetricCard: total, eMBB, uRLLC, mMTC","SliceDonut: SVG stroke-dasharray segments, spinning rings, glow filter","SLICES constant holds keys, labels and colors","Shares are computed from the sum of the three rates"]},
+{i:"main",l:0,t:"main.jsx",s:"Entry point",d:"Creates the React root, wraps App in StrictMode and imports index.css.",f:["In development StrictMode runs effects twice, so the WebSocket opens and closes once before the real connection"]},
+{i:"css",l:0,t:"index.css",s:"Cyberpunk theme",d:"Global theme: Orbitron and Rajdhani fonts, animated grid, scanline sweep, glass panels, donut, chat and blocked-device effects. App.css is leftover Vite template styling that nothing imports.",f:["Fonts are referenced by name only, so index.html must load them","Responsive breakpoints at 1000 px and 1300 px"]},
+{i:"mark",l:2,t:"mark_traffic (testing)",s:"Manual test script",d:"Testing-only helper, not part of the running pipeline. It marks one hard-coded IP (10.42.0.67) as eMBB with iptables and writes a static status file.",f:["Deletes any old marks for the IP, then adds the new one","Writes network_state.json as {interface, active_marks, slices}, which has no active_flows, so running it replaces the classifier output with a different shape","Runs sudo iptables through shell=True"]},
+{i:"st",l:0,t:"ui.py",s:"Streamlit dashboard (legacy)",d:"Earlier Python dashboard with the same panels. It imports agent.chat directly instead of going through chat_server.",f:["Background WebSocket thread, reconnects every 3 s","1 s fragment refresh","Plotly donut chart","ThreadPoolExecutor(2) for chat calls"]},
+{i:"chats",l:1,t:"chat_server.py",s:"POST /agent/chat",d:"Thin FastAPI bridge that lets the browser reach the Python agent.",f:["Request: message + history list","Strips <think>…</think> blocks","Returns {reply}; errors come back as a warning reply"]},
+{i:"agent",l:1,t:"agent.py",s:"Copilot loop + 5 tools",d:"Runs the Ollama tool-calling loop with up to 5 rounds per message, validates IPs and slice names, and calls the network API.",f:["get_network_state","force_slice(ip, embb|urllc|mmtc)","block_malicious_ip / unblock_ip","set_bandwidth_cap(ip, mbps) / remove_bandwidth_cap","OOM fallback: retries on CPU with num_gpu=0","Tuned for RTX 3050 6 GB: num_ctx 4096, num_gpu 12"]},
+{i:"llm",l:1,t:"Ollama LLM",s:"lfm2.5:latest",d:"Local model that picks tools from the system prompt and tool schemas. keep_alive is 10 minutes to avoid reloads.",f:["Model set by OLLAMA_MODEL","Tool results go back as role=tool messages"]},
+{i:"api",l:1,t:"api_server.py",s:"FastAPI :8000",d:"Action and state API. It never runs commands locally: everything reaches the Pi over SSH (BatchMode, 5 s connect timeout, no shell=True). IPs are validated as IPv4 first.",f:["GET /api/state","GET /api/rules","POST /api/action/force_slice","POST /api/action/block_ip, /unblock_ip","POST /api/action/cap_bandwidth, /uncap_bandwidth","Refuses to block the Pi’s own address","Forced slices expire after 20 s in the dashboard"]},
+{i:"ws",l:2,t:"ws_server.py",s:"WebSocket :8765",d:"Watches network_state_ui.json by mtime every second and pushes changes to every connected client. New clients get the current state immediately.",f:["Broadcast with asyncio.gather","Clients: React hooks and ui.py"]},
+{i:"alloc",l:2,t:"allocator.py",s:"Rule-based resource allocator",d:"Every 2 s it reads per-class bytes, turns the ratios into slice weights (10% floor) and rewrites the HTB rates. It also applies the iptables marks and writes the UI JSON.",f:["Starts with a 70/20/10 split of measured capacity","json-2 (ollama.json) change starts a 10-round override","Otherwise uses json-1 (classifier output)","Flushes and rebuilds mangle marks each round","Capacity capped at 80 Mbps for Pi Wi-Fi stability"]},
+{i:"cls",l:2,t:"live_classifier.py",s:"Scapy sniffer + XGBoost",d:"Sniffs wlan0, groups packets into 5-tuple flows per 2 s window and classifies each flow with the model.",f:["14 features: packet counts, size and IAT stats, throughput, protocol","Ignores flows with fewer than 3 packets","Tracks only 10.42.0.x destinations","Drops an IP after 4 empty windows (8 s)"]},
+{i:"xgb",l:2,t:"XGBoost model",s:"slice_classifier_xgb.pkl",d:"Trained classifier plus a label encoder that maps predictions to embb, urllc or mmtc.",f:["models/slice_classifier_xgb.pkl","models/label_encoder.pkl"]},
+{i:"spd",l:2,t:"speedtest",s:"Capacity probe at start",d:"Measures real internet download speed when the allocator starts. This becomes the total capacity shared between slices.",f:["Falls back to 50 Mbps on failure"]},
+{i:"j1",l:3,t:"network_state.json",s:"json-1: classifier output",d:"Written atomically by the classifier. The allocator reads it as the default flow list, and force_slice uses it as its source.",f:["{ active_flows: [{ip, slice}] }"]},
+{i:"j2",l:3,t:"ollama.json",s:"json-2: agent override",d:"Written by api_server when the agent forces a slice. When its content changes, the allocator uses it for 10 rounds before returning to json-1.",f:["Same shape as json-1"]},
+{i:"j3",l:3,t:"network_state_ui.json",s:"json-3: dashboard feed",d:"Allocator output: live slice rates plus the flows actually applied. Read by ws_server and by GET /api/state.",f:["live_rates + active_flows"]},
+{i:"rj",l:3,t:"rules_state.json",s:"Applied rules registry",d:"Lives next to api_server on the laptop. Records blocks, caps and forced slices per IP so the dashboard Status column survives restarts.",f:["{ ip: {blocked, cap_mbps, slice, slice_until} }","Written atomically, guarded by a lock"]},
+{i:"tc",l:4,t:"tc: HTB + policer",s:"wlan0 shaping",d:"HTB root with classes 1:10 (eMBB), 1:20 (uRLLC) and 1:30 (mMTC, the default). The allocator retunes class rates. Per-IP caps use a clsact egress policer at a separate priority, so slice shaping is untouched.",f:["fw filters match fwmark 10 / 20 / 30","Cap filter priority is derived from the IP"]},
+{i:"ipt",l:4,t:"iptables",s:"mangle marks + DROP",d:"The mangle table marks packets by destination IP to select a slice. Block rules are DROP rules in INPUT and FORWARD, added idempotently.",f:["POSTROUTING -d ip -j MARK 10|20|30","Block: INPUT and FORWARD -s ip -j DROP","Note: the allocator’s per-round flush of the mangle table also clears agent-forced marks, which is why overrides last 10 rounds"]},
+{i:"wl",l:4,t:"wlan0 clients",s:"Hotspot 10.42.0.0/24",d:"Devices on the Pi’s hotspot. Their traffic is observed by the classifier and shaped by tc.",f:["Example IPs: 10.42.0.16, 10.42.0.67"]}
+];
+const E=[
+["app","chat","renders","ui"],["app","dev","renders","ui"],["app","wid","renders","ui"],["hooks","app","provides state","ui"],
+["main","app","mounts","ui"],["css","app","styles","ui"],["hooks","dev","statusParts()","ui"],["ws","hooks","WS push :8765","ws"],["api","hooks","GET /api/rules","http"],["chat","chats","POST /agent/chat","http"],["mark","ipt","mark ip","kernel"],["mark","j1","write status","file"],
+["ws","st","WS push","ws"],["api","st","GET /api/rules","http"],["st","agent","chat() import","http"],
+["chats","agent","chat()","http"],["agent","llm","tool calling","http"],["agent","api","HTTP tools","http"],
+["api","j3","ssh cat","ssh"],["api","j1","ssh read","ssh"],["api","j2","ssh write","ssh"],["api","rj","read / write","file"],
+["api","ipt","ssh iptables","ssh"],["api","tc","ssh tc police","ssh"],
+["j3","ws","mtime watch","file"],["wl","cls","sniff packets","kernel"],["cls","xgb","predict","file"],["cls","j1","write flows","file"],
+["j1","alloc","default flows","file"],["j2","alloc","10-round override","file"],["spd","alloc","capacity","file"],
+["alloc","j3","write rates + flows","file"],["alloc","tc","class change","kernel"],["alloc","ipt","fwmark","kernel"],["tc","wl","shape egress","kernel"]];
+const FLOWS={
+intent:{t:"Trace intent flow",p:["chat","chats","agent","llm","agent","api","ipt","tc","wl"]},
+ml:{t:"Trace classify and allocate flow",p:["wl","cls","xgb","cls","j1","alloc","j3","ws","hooks","app","wid"]}};
+const KIND={ui:["Composition","--ui"],ws:["WebSocket","--ui"],http:["HTTP / calls","--svc"],ssh:["SSH commands","--svc"],file:["File I/O","--st"],kernel:["Kernel / packets","--ker"]};
+const $=(s,r=document)=>r.querySelector(s),map=$("#map"),svg=$("#wires");
+const css=v=>"var("+v+")";
+const lcol=Object.fromEntries(LANES.map(l=>[l.id,l.c]));
+const byId=Object.fromEntries(N.map(n=>[n.i,n]));
+LANES.forEach(l=>{const d=document.createElement("div");d.className="lane";d.style.setProperty("--c",css(l.c));d.innerHTML=`<h2>${l.t}<small>${l.s}</small></h2>`;d.id="L"+l.id;map.appendChild(d)});
+N.forEach(n=>{const b=document.createElement("div");b.className="node";b.tabIndex=0;b.dataset.id=n.i;b.style.setProperty("--c",css(lcol[n.l]));
+b.innerHTML=`<b>${n.t}</b><span>${n.s}</span>`+(n.x?"<em>inferred</em>":"");
+b.onclick=()=>open(n.i);b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open(n.i)}};
+b.onmouseenter=()=>focus(n.i);b.onmouseleave=()=>unfocus();b.onfocus=()=>focus(n.i);b.onblur=unfocus;
+$("#L"+n.l).appendChild(b);n.el=b});
+const bar=$("#bar"),off=new Set();
+Object.entries(KIND).forEach(([k,[t,c]])=>{const b=document.createElement("button");b.className="chip";b.style.setProperty("--c",css(c));b.innerHTML=`<i></i>${t}`;
+b.onclick=()=>{off.has(k)?off.delete(k):off.add(k);b.classList.toggle("off");wires.forEach(w=>w.p.classList.toggle("hid",off.has(w.k)))};bar.appendChild(b)});
+Object.entries(FLOWS).forEach(([k,f])=>{const b=document.createElement("button");b.className="btn run";b.textContent="▶ "+f.t;b.onclick=()=>trace(k);bar.appendChild(b)});
+bar.insertAdjacentHTML("beforeend",`<span class="note">${N.length} components · ${E.length} links </span>`);
+let wires=[];
+function pt(el,side,root){const r=el.getBoundingClientRect(),m=root.getBoundingClientRect();
+return {x:(side==="r"?r.right:r.left)-m.left,y:r.top+r.height/2-m.top}}
+function draw(){svg.innerHTML="";wires=[];const m=map.getBoundingClientRect();svg.setAttribute("viewBox",`0 0 ${m.width} ${m.height}`);
+const used={};
+E.forEach(([a,b,lb,k],ix)=>{const A=byId[a],B=byId[b];let sa,sb;
+if(A.l<B.l){sa="r";sb="l"}else if(A.l>B.l){sa="l";sb="r"}else{sa=sb="r"}
+const p1=pt(A.el,sa,map),p2=pt(B.el,sb,map);
+used[a+sa]=(used[a+sa]||0)+1;used[b+sb]=(used[b+sb]||0)+1;
+p1.y+=((used[a+sa]-1)%4-1.5)*5;p2.y+=((used[b+sb]-1)%4-1.5)*5;
+let d;if(sa===sb){const o=34+Math.abs(p1.y-p2.y)*.1;d=`M${p1.x},${p1.y} C${p1.x+o},${p1.y} ${p2.x+o},${p2.y} ${p2.x},${p2.y}`}
+else{const dx=Math.max(40,Math.abs(p2.x-p1.x)*.5)*(p2.x>p1.x?1:-1);d=`M${p1.x},${p1.y} C${p1.x+dx},${p1.y} ${p2.x-dx},${p2.y} ${p2.x},${p2.y}`}
+const p=document.createElementNS("http://www.w3.org/2000/svg","path");p.setAttribute("d",d);p.setAttribute("class","w");p.style.setProperty("--c",css(KIND[k][1]));p.style.animationDelay=(-ix*.13)+"s";
+const t=document.createElementNS("http://www.w3.org/2000/svg","text");t.setAttribute("class","wl");t.setAttribute("x",(p1.x+p2.x)/2);t.setAttribute("y",(p1.y+p2.y)/2-6);t.setAttribute("text-anchor","middle");t.textContent=lb;
+svg.append(p,t);wires.push({a,b,k,p,t});if(off.has(k))p.classList.add("hid")})}
+function focus(id){map.classList.add("focus");$$(".node").forEach(n=>n.classList.remove("on"));byId[id].el.classList.add("on");
+wires.forEach(w=>{const on=w.a===id||w.b===id;w.p.classList.toggle("on",on);w.t.classList.toggle("on",on);if(on){byId[w.a].el.classList.add("on");byId[w.b].el.classList.add("on")}})}
+function unfocus(){map.classList.remove("focus");$$(".node").forEach(n=>n.classList.remove("on"));wires.forEach(w=>{w.p.classList.remove("on");w.t.classList.remove("on")})}
+function $$(s){return [...document.querySelectorAll(s)]}
+function open(id){const n=byId[id],c=css(lcol[n.l]);$$(".node").forEach(x=>x.classList.toggle("sel",x===n.el));
+const side=$("#side");side.style.setProperty("--c",c);
+const ins=E.filter(e=>e[1]===id),outs=E.filter(e=>e[0]===id);
+const lk=(arr,k,lab)=>arr.length?`<h4>${lab}</h4><div class="links">`+arr.map(e=>{const o=byId[e[k]];return `<button data-go="${o.i}" title="${e[2]}">${o.t} · ${e[2]}</button>`}).join("")+"</div>":"";
+$("#sc").innerHTML=`<h3>${n.t}${n.x?'<span class="tag">inferred</span>':""}</h3><div class="sub">${n.s} · ${LANES[n.l].t}</div><p>${n.d}</p><h4>Details</h4><ul>${n.f.map(f=>`<li>${f.replace(/</g,"&lt;")}</li>`).join("")}</ul>${lk(ins,0,"Receives from")}${lk(outs,1,"Sends to")}`;
+$$("[data-go]").forEach(b=>b.onclick=()=>open(b.dataset.go));side.classList.add("open")}
+$("#close").onclick=()=>{$("#side").classList.remove("open");$$(".node").forEach(x=>x.classList.remove("sel"))};
+addEventListener("keydown",e=>{if(e.key==="Escape")$("#close").click()});
+let busy=false;
+function trace(k){if(busy)return;busy=true;const p=FLOWS[k].p;let i=0;
+const step=()=>{const id=p[i];const el=byId[id].el;el.classList.remove("hot");void el.offsetWidth;el.classList.add("hot");
+if(i>0){const q=p[i-1];wires.forEach(w=>{if((w.a===q&&w.b===id)||(w.a===id&&w.b===q))w.p.classList.add("hot")})}
+i++;if(i<p.length)setTimeout(step,650);else setTimeout(()=>{$$(".hot").forEach(x=>x.classList.remove("hot"));busy=false},1400)};step()}
+new ResizeObserver(draw).observe(map);
+addEventListener("load",draw);if(document.fonts)document.fonts.ready.then(draw);
+draw();
+</script>
+</body>
+</html>

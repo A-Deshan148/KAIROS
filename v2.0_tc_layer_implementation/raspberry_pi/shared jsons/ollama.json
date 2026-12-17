@@ -1,0 +1,1 @@
+{"active_flows": [{"ip": "10.42.0.1", "slice": "urllc"}, {"ip": "10.42.0.203", "slice": "urllc"}, {"ip": "10.42.0.16", "slice": "mmtc"}]}
