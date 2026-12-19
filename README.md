@@ -13,8 +13,6 @@
 ![Raspberry Pi](https://img.shields.io/badge/edge-Raspberry%20Pi%204B-C51A4A?logo=raspberrypi&logoColor=white)
 ![Version](https://img.shields.io/badge/current-v2.0%20tc%20layer-00CC96)
 
-Next Generation Networks (NGN) module project · research prototype
-
 <img src="v2.0_tc_layer_implementation/docs/images/normal_network.png" alt="KAIROS v2.0 dashboard showing live slice rates, device table and the agent copilot" width="900">
 
 </div>
