@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📡 KAIROS
+# 🤖 KAIROS
 
 ### Kernel-Level AI Intent Resource Orchestration System
 
