@@ -3,8 +3,7 @@ python simulation.py for running simulation (cmd)
 conda activate py5chesim before simulation.py (anaconda prompt or cmd)
 streamlit run dashboard.py in cmd 
 
-
-Terminal 1 — Unified dashboard:
+(py5chesim and ml_env are environments managed by conda)
 
 cmd
 conda activate py5chesim
