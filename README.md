@@ -357,13 +357,6 @@ In the 40-second test the allocator reacted to a demand change at about 9 to 13 
 
 Data: [`throughput_packetloss_results.csv`](v2.0_tc_layer_implementation/results/throughput_packetloss_results.csv). Test scripts that generate the load and the charts are in [`raspberry_pi_codes/test/`](v2.0_tc_layer_implementation/raspberry_pi_codes/test/) (`traffic_gen.py`, `throughput_data_sender.py`, `ml_model_evaluator.py`, `plot_*.py`).
 
-> ⚠️ **Read these results carefully.**
-> - The mMTC class has only **4** test flows, so its 100% recall is statistically weak.
-> - The held-out test set and the real-capture validation set have **identical class counts** (94 / 79 / 4) and may overlap in origin, so treat accuracy as an upper bound; an independent capture would give a more conservative number.
-> - Slice labels are application-based proxies (video, Zoom audio, ESP), and the results come from one lab setup with a small number of clients.
-> - Enforcement under a saturating per-slice load has not been verified yet.
-> - The 57 Mbps ceiling is a Pi limit, but whether it comes from the Wi-Fi chip or the CPU (sniffing and shaping run together) has not been isolated.
-
 ---
 
 ## 🛠️ Getting started with v2.0
