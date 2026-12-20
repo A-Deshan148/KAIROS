@@ -4,7 +4,7 @@
 
 ### Kernel-Level AI Intent Resource Orchestration System
 
-*An explainable agentic LLM framework for intent translation, ML-based dynamic network slicing, and Linux kernel-level resource allocation*
+*An explainable agentic LLM framework for intent translation, ML-based dynamic network slicing and Linux kernel-level resource allocation, built as a research testbed for intent-driven 6G networking.*
 
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Python](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)
