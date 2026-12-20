@@ -577,11 +577,11 @@ KAIROS/
 
 ## 👥 Team
 
-| Name | Role |
-|---|---|
-| W P H G Dharmapala | *add role* |
-| B G A D Priyanga | *add role* |
-| H P A Silva | *add role* |
+| Name | 
+|---|
+| W P H G Dharmapala | 
+| B G A D Priyanga | 
+| H P A Silva | 
 
 ## 🙏 Acknowledgements
 
