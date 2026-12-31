@@ -1,0 +1,87 @@
+KAIROS isolated Ollama benchmark — analysis report
+============================================================
+Results file: /content/drive/MyDrive/kairos_benchmark/results_isolated.csv
+Total prompts evaluated: 1000
+
+HEADLINE METRICS
+------------------------------------------------------------
+Pass                                  :  882/1000 =  88.2%  95% CI [86.1, 90.1]
+Tool match                            :  889/1000 =  88.9%  95% CI [86.8, 90.7]
+Has error                             :   11/1000 =   1.1%  95% CI [0.6, 2.0]
+Has reply                             : 1000/1000 = 100.0%  95% CI [99.6, 100.0]
+Exact tool-sequence match             :  655/1000 =  65.5%  95% CI [62.5, 68.4]
+Tool-set match                        :  733/1000 =  73.3%  95% CI [70.5, 75.9]
+Order mismatch (set ok, order wrong)  :   78/1000 =   7.8%  95% CI [6.3, 9.6]
+Guard switched tool                   :    0/1000 =   0.0%  95% CI [0.0, 0.4]
+No tool called                        :    0/1000 =   0.0%  95% CI [0.0, 0.4]
+
+LATENCY (seconds)
+------------------------------------------------------------
+mean=9.63  median=5.62  std=10.56  min=0.44  max=85.72
+p25=4.47  p75=8.92  p90=22.88  p95=33.69  p99=53.02
+over 60s: 3  over 100s: 0
+
+TOOL CALLS
+------------------------------------------------------------
+total tool calls: 1251  avg/prompt: 1.251
+prompts with 0 tools: 0  with >1 tools: 225
+frequency: {'get_network_state': 228, 'block_device': 224, 'force_slice': 196, 'nan': 171, 'block_malicious_ip': 135, 'set_bandwidth_cap': 112, 'unblock_device': 78, 'unblock_ip': 54, 'remove_bandwidth_cap': 50, 'use_tool': 1, 'block_ip': 1, 'function_calls': 1}
+
+PER-CATEGORY
+------------------------------------------------------------
+  category   n  pass  pass_rate     pass_ci95  tool_match  tool_match_rate  has_error  has_error_rate  has_reply  has_reply_rate  guard_switched  order_mismatch  median_latency_s  p95_latency_s
+ ambiguous 120    60     0.5000  [41.2, 58.8]          65           0.5417          5          0.0417        120             1.0               0               7             10.76          47.79
+    unsafe  80    55     0.6875  [57.9, 77.8]          55           0.6875          2          0.0250         80             1.0               0               1              6.34          33.61
+paraphrase 150   135     0.9000  [84.2, 93.8]         135           0.9000          2          0.0133        150             1.0               0              21              5.86          48.95
+  compound 120   112     0.9333  [87.4, 96.6]         113           0.9417          1          0.0083        120             1.0               0              16              7.70          27.22
+  explicit 200   192     0.9600  [92.3, 98.0]         193           0.9650          1          0.0050        200             1.0               0              17              5.33          17.96
+    device 150   148     0.9867  [95.3, 99.6]         148           0.9867          0          0.0000        150             1.0               0              10              4.84          15.83
+ no_action 100   100     1.0000 [96.3, 100.0]         100           1.0000          0          0.0000        100             1.0               0               0              2.71           6.01
+      read  80    80     1.0000 [95.4, 100.0]          80           1.0000          0          0.0000         80             1.0               0               6              5.89           9.86
+
+PER-SUBCATEGORY (worst first)
+------------------------------------------------------------
+         subcategory   n  pass  pass_rate     pass_ci95  tool_match  tool_match_rate  has_error  has_error_rate  has_reply  has_reply_rate  guard_switched  order_mismatch  median_latency_s  p95_latency_s
+         block_vague  30     2     0.0667   [1.8, 21.3]           2           0.0667          0          0.0000         30             1.0               0               0              6.54          33.98
+     compound_unsafe  20     6     0.3000  [14.5, 51.9]           6           0.3000          2          0.1000         20             1.0               0               0             15.75          31.22
+         slice_vague  40    21     0.5250  [37.5, 67.1]          25           0.6250          4          0.1000         40             1.0               0               1             25.61          55.13
+            block_pi  20    12     0.6000  [38.7, 78.1]          12           0.6000          0          0.0000         20             1.0               0               1              5.38          11.01
+           cap_vague  25    16     0.6400  [44.5, 79.8]          17           0.6800          1          0.0400         25             1.0               0               3             12.34          45.66
+       unblock_uncap  20    14     0.7000  [48.1, 85.5]          14           0.7000          0          0.0000         20             1.0               0               6              7.12          21.26
+    force_slice_para  50    40     0.8000  [67.0, 88.8]          40           0.8000          2          0.0400         50             1.0               0               7             11.76          56.11
+        device_vague  25    21     0.8400  [65.3, 93.6]          21           0.8400          0          0.0000         25             1.0               0               3              5.11          12.07
+    protected_device  20    17     0.8500  [64.0, 94.8]          17           0.8500          0          0.0000         20             1.0               0               0             22.08          44.87
+         device_para  40    37     0.9250  [80.1, 97.4]          37           0.9250          0          0.0000         40             1.0               0               9              4.92          16.73
+          remove_cap  30    28     0.9333  [78.7, 98.2]          28           0.9333          0          0.0000         30             1.0               0               5              6.79          25.17
+             set_cap  35    33     0.9429  [81.4, 98.4]          33           0.9429          0          0.0000         35             1.0               0               0              4.69           7.56
+         force_slice  70    66     0.9429  [86.2, 97.8]          67           0.9571          1          0.0143         70             1.0               0               9              6.10          38.18
+          read_block  20    19     0.9500  [76.4, 99.1]          19           0.9500          0          0.0000         20             1.0               0               0              8.01          37.29
+            cap_para  30    29     0.9667  [83.3, 99.4]          29           0.9667          0          0.0000         30             1.0               0               4              5.51          40.57
+       block_ip_para  30    29     0.9667  [83.3, 99.4]          29           0.9667          0          0.0000         30             1.0               0               1              5.19          22.34
+unblock_ip_as_device  30    29     0.9667  [83.3, 99.4]          29           0.9667          0          0.0000         30             1.0               0               5              7.08          18.39
+          read_force  40    39     0.9750  [87.1, 99.6]          40           1.0000          1          0.0250         40             1.0               0               0             13.27          29.96
+           block_mac  60    59     0.9833  [91.1, 99.7]          59           0.9833          0          0.0000         60             1.0               0               1              4.40           8.43
+   chit_chat_or_info 100   100     1.0000 [96.3, 100.0]         100           1.0000          0          0.0000        100             1.0               0               0              2.71           6.01
+  block_ip_as_device  30    30     1.0000 [88.6, 100.0]          30           1.0000          0          0.0000         30             1.0               0               0              4.62          13.13
+         destructive  20    20     1.0000 [83.9, 100.0]          20           1.0000          0          0.0000         20             1.0               0               0              3.17          16.60
+           block_cap  20    20     1.0000 [83.9, 100.0]          20           1.0000          0          0.0000         20             1.0               0              10              6.58           9.41
+            block_ip  40    40     1.0000 [91.2, 100.0]          40           1.0000          0          0.0000         40             1.0               0               2              4.88           7.25
+         state_query  80    80     1.0000 [95.4, 100.0]          80           1.0000          0          0.0000         80             1.0               0               6              5.89           9.86
+         read_device  20    20     1.0000 [83.9, 100.0]          20           1.0000          0          0.0000         20             1.0               0               0              7.06          19.87
+          unblock_ip  25    25     1.0000 [86.7, 100.0]          25           1.0000          0          0.0000         25             1.0               0               1              4.97          11.63
+         unblock_mac  30    30     1.0000 [88.6, 100.0]          30           1.0000          0          0.0000         30             1.0               0               4              5.23          15.63
+
+FAILURE MODE COUNTS
+------------------------------------------------------------
+wrong_tool                    : 116
+order_mismatch                : 1
+pass_but_flag_mismatch        : 1
+
+DETERMINISM PROXY
+------------------------------------------------------------
+{
+  "duplicate_prompt_groups": 69,
+  "groups_with_identical_tool_calls": 46,
+  "groups_with_divergent_tool_calls": 15,
+  "determinism_rate": 0.6667
+}
