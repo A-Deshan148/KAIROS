@@ -1,10 +1,10 @@
 <div align="center">
 
-# 📡 KAIROS
+# 🤖 KAIROS
 
 ### Kernel-Level AI Intent Resource Orchestration System
 
-*An explainable agentic LLM framework for intent translation, ML-based dynamic network slicing, and Linux kernel-level resource allocation*
+*An explainable agentic LLM framework for intent translation, ML-based dynamic network slicing and Linux kernel-level resource allocation, built as a research testbed for intent-driven 6G networking.*
 
 ![License](https://img.shields.io/badge/license-MIT-blue)
 ![Python](https://img.shields.io/badge/python-3.11-3776AB?logo=python&logoColor=white)
@@ -12,8 +12,6 @@
 ![Ollama](https://img.shields.io/badge/LLM-Ollama%20(local)-000000)
 ![Raspberry Pi](https://img.shields.io/badge/edge-Raspberry%20Pi%204B-C51A4A?logo=raspberrypi&logoColor=white)
 ![Version](https://img.shields.io/badge/current-v2.0%20tc%20layer-00CC96)
-
-Next Generation Networks (NGN) module project · research prototype
 
 <img src="v2.0_tc_layer_implementation/docs/images/normal_network.png" alt="KAIROS v2.0 dashboard showing live slice rates, device table and the agent copilot" width="900">
 
@@ -357,13 +355,6 @@ In the 40-second test the allocator reacted to a demand change at about 9 to 13 
 
 Data: [`throughput_packetloss_results.csv`](v2.0_tc_layer_implementation/results/throughput_packetloss_results.csv). Test scripts that generate the load and the charts are in [`raspberry_pi_codes/test/`](v2.0_tc_layer_implementation/raspberry_pi_codes/test/) (`traffic_gen.py`, `throughput_data_sender.py`, `ml_model_evaluator.py`, `plot_*.py`).
 
-> ⚠️ **Read these results carefully.**
-> - The mMTC class has only **4** test flows, so its 100% recall is statistically weak.
-> - The held-out test set and the real-capture validation set have **identical class counts** (94 / 79 / 4) and may overlap in origin, so treat accuracy as an upper bound; an independent capture would give a more conservative number.
-> - Slice labels are application-based proxies (video, Zoom audio, ESP), and the results come from one lab setup with a small number of clients.
-> - Enforcement under a saturating per-slice load has not been verified yet.
-> - The 57 Mbps ceiling is a Pi limit, but whether it comes from the Wi-Fi chip or the CPU (sniffing and shaping run together) has not been isolated.
-
 ---
 
 ## 🛠️ Getting started with v2.0
@@ -584,11 +575,11 @@ KAIROS/
 
 ## 👥 Team
 
-| Name | Role |
-|---|---|
-| W P H G Dharmapala | *add role* |
-| B G A D Priyanga | *add role* |
-| H P A Silva | *add role* |
+| Name | 
+|---|
+| W P H G Dharmapala | 
+| B G A D Priyanga | 
+| H P A Silva | 
 
 ## 🙏 Acknowledgements
 
